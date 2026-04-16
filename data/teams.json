@@ -1,0 +1,50 @@
+{
+  "houses": [
+    {
+      "name": "House Alpha",
+      "color": "#e74c3c",
+      "teams": [
+        "Alpha 1", "Alpha 2", "Alpha 3", "Alpha 4",
+        "Alpha 5", "Alpha 6", "Alpha 7", "Alpha 8",
+        "Alpha 9", "Alpha 10", "Alpha 11", "Alpha 12",
+        "Alpha 13", "Alpha 14", "Alpha 15", "Alpha 16"
+      ]
+    },
+    {
+      "name": "House Beta",
+      "color": "#3498db",
+      "teams": [
+        "Beta 1", "Beta 2", "Beta 3", "Beta 4",
+        "Beta 5", "Beta 6", "Beta 7", "Beta 8",
+        "Beta 9", "Beta 10", "Beta 11", "Beta 12",
+        "Beta 13", "Beta 14", "Beta 15", "Beta 16"
+      ]
+    },
+    {
+      "name": "House Gamma",
+      "color": "#2ecc71",
+      "teams": [
+        "Gamma 1", "Gamma 2", "Gamma 3", "Gamma 4",
+        "Gamma 5", "Gamma 6", "Gamma 7", "Gamma 8",
+        "Gamma 9", "Gamma 10", "Gamma 11", "Gamma 12",
+        "Gamma 13", "Gamma 14", "Gamma 15", "Gamma 16"
+      ]
+    },
+    {
+      "name": "House Delta",
+      "color": "#f39c12",
+      "teams": [
+        "Delta 1", "Delta 2", "Delta 3", "Delta 4",
+        "Delta 5", "Delta 6", "Delta 7", "Delta 8",
+        "Delta 9", "Delta 10", "Delta 11", "Delta 12",
+        "Delta 13", "Delta 14", "Delta 15", "Delta 16"
+      ]
+    }
+  ],
+  "elite8": [
+    { "id": "QF1", "topHouse": 0, "topSeed": 1, "bottomHouse": 1, "bottomSeed": 2 },
+    { "id": "QF2", "topHouse": 2, "topSeed": 1, "bottomHouse": 3, "bottomSeed": 2 },
+    { "id": "QF3", "topHouse": 1, "topSeed": 1, "bottomHouse": 0, "bottomSeed": 2 },
+    { "id": "QF4", "topHouse": 3, "topSeed": 1, "bottomHouse": 2, "bottomSeed": 2 }
+  ]
+}

@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tournament Bracket Challenge</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#0f1923;color:#e0e0e0;min-height:100vh}
+header{text-align:center;padding:24px 16px 8px}
+header h1{font-size:1.8rem;background:linear-gradient(135deg,#f5c542,#ff6b6b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:1px}
+header p{color:#8899aa;margin-top:4px;font-size:.9rem}
+
+/* Tabs */
+.tabs{display:flex;justify-content:center;gap:0;padding:8px 16px 0;border-bottom:2px solid #1a2636;flex-wrap:wrap}
+.tab{padding:10px 20px;cursor:pointer;font-size:.85rem;font-weight:600;color:#667788;border-bottom:2px solid transparent;margin-bottom:-2px;transition:color .15s,border-color .15s;white-space:nowrap}
+.tab:hover{color:#aabbcc}
+.tab.active{color:#f5c542;border-bottom-color:#f5c542}
+
+/* Progress bar */
+.progress-bar{max-width:600px;margin:12px auto;padding:0 24px}
+.progress-track{height:6px;background:#1a2636;border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#f5c542,#4ade80);border-radius:3px;transition:width .3s}
+.progress-label{text-align:center;font-size:.75rem;color:#667788;margin-top:4px}
+
+/* Bracket area */
+#content{padding:16px}
+
+/* Section titles */
+.section-title{font-size:1rem;font-weight:700;margin:16px 0 8px;padding-left:8px;display:flex;align-items:center;gap:8px}
+.section-title .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.section-title .badge{font-size:.65rem;padding:2px 8px;border-radius:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+
+/* Bracket layout */
+.bracket-scroll{overflow-x:auto;padding-bottom:12px}
+.bracket-row{display:flex;align-items:stretch;gap:0;min-width:max-content}
+.round-col{display:flex;flex-direction:column;justify-content:space-around;padding:4px 6px;min-width:170px}
+.round-label{text-align:center;font-size:.6rem;text-transform:uppercase;letter-spacing:1.5px;color:#556677;padding:4px 0;white-space:nowrap}
+
+/* Connector columns */
+.conn-col{width:28px;display:flex;flex-direction:column;justify-content:space-around}
+.conn-pair{flex:1;display:flex;flex-direction:column}
+.conn-pair .ct{flex:1;border-right:2px solid #1e2d3d;border-bottom:2px solid #1e2d3d}
+.conn-pair .cb{flex:1;border-right:2px solid #1e2d3d;border-top:2px solid #1e2d3d}
+.conn-single{flex:1;display:flex;align-items:center}
+.conn-single .ch{width:100%;height:2px;background:#1e2d3d}
+
+/* Match card */
+.matchup{background:#1a2636;border-radius:6px;overflow:hidden;border:1px solid #2a3a4a;width:158px;margin:3px 0;transition:box-shadow .2s}
+.matchup:hover{box-shadow:0 0 8px rgba(245,197,66,.1)}
+.team-slot{display:flex;align-items:center;padding:7px 8px;cursor:pointer;transition:background .15s;border-bottom:1px solid #222d3a;min-height:32px}
+.team-slot:last-child{border-bottom:none}
+.team-slot:hover{background:#243040}
+.team-slot.selected{background:#1e3a28}
+.team-slot.selected .team-name{color:#4ade80;font-weight:600}
+.team-slot.empty{cursor:default;opacity:.35}
+.team-slot.empty:hover{background:transparent}
+.seed-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:3px;font-size:.65rem;font-weight:700;margin-right:6px;flex-shrink:0}
+.team-name{font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Champion slots */
+.champion-slot{background:#1a2636;border:2px dashed #2a3a4a;border-radius:8px;padding:12px;text-align:center;margin:4px 6px;min-width:140px}
+.champion-slot.filled{border-style:solid;border-color:#f5c542}
+.champion-slot .seed-label{font-size:.6rem;text-transform:uppercase;letter-spacing:1.5px;color:#667788;margin-bottom:4px}
+.champion-slot .champ-name{font-size:.95rem;font-weight:700;min-height:1.2em}
+
+/* Elite 8 specific */
+.elite8-wrapper{display:flex;align-items:center;justify-content:center;gap:0;padding:16px 8px;overflow-x:auto;min-width:max-content}
+.elite8-center{text-align:center;padding:8px 16px}
+.elite8-center .trophy{font-size:2.2rem}
+.elite8-center .champ-label{font-size:.65rem;text-transform:uppercase;letter-spacing:2px;color:#f5c542;margin:4px 0}
+.elite8-center .champ-name{font-size:1.2rem;font-weight:700;color:#f5c542;min-height:1.4em}
+
+/* Submit area */
+.submit-area{max-width:480px;margin:16px auto 40px;padding:0 24px;text-align:center}
+.submit-area input{width:100%;padding:12px 16px;border-radius:8px;border:1px solid #2a3a4a;background:#1a2636;color:#e0e0e0;font-size:1rem;margin-bottom:12px;outline:none}
+.submit-area input:focus{border-color:#f5c542}
+.submit-area button{width:100%;padding:14px;border:none;border-radius:8px;background:linear-gradient(135deg,#f5c542,#e8a020);color:#1a1a1a;font-size:1.05rem;font-weight:700;cursor:pointer;transition:transform .1s,opacity .2s}
+.submit-area button:hover{transform:scale(1.02)}
+.submit-area button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.submit-msg{margin-top:12px;padding:12px;border-radius:8px;font-weight:600;display:none}
+.submit-msg.success{display:block;background:#1e3a28;color:#4ade80}
+.submit-msg.error{display:block;background:#3a1e1e;color:#f87171}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Tournament Bracket Challenge</h1>
+  <p>Pick winners through every round — your picks auto-advance through the bracket</p>
+</header>
+
+<div class="tabs" id="tabs"></div>
+<div class="progress-bar">
+  <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  <div class="progress-label" id="progressLabel">0 / 0 picks made</div>
+</div>
+
+<div id="content"></div>
+
+<div class="submit-area">
+  <input type="text" id="playerName" placeholder="Enter your name to submit picks…" />
+  <button id="submitBtn" disabled onclick="submitPicks()">Submit Bracket</button>
+  <div class="submit-msg" id="submitMsg"></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════════════════
+let teamsData = null;
+const MATCHES = {};     // matchId -> match definition
+let picks = {};         // matchId -> winning team name
+let currentTab = 0;     // 0-3 = houses, 4 = elite8
+
+// ═══════════════════════════════════════════════════════════════════
+//  BRACKET STRUCTURE BUILDER
+// ═══════════════════════════════════════════════════════════════════
+function buildAllMatches() {
+  for (let h = 0; h < 4; h++) buildHouseMatches(h);
+  buildElite8Matches();
+}
+
+function buildHouseMatches(hi) {
+  const p = `h${hi}`;
+  // Standard 16-team seeding: 1v16, 8v9, 5v12, 4v13, 6v11, 3v14, 7v10, 2v15
+  const seedPairs = [[0,15],[7,8],[4,11],[3,12],[5,10],[2,13],[6,9],[1,14]];
+
+  // ── Winners Bracket ──
+  // WR1: 8 matches
+  seedPairs.forEach(([s1, s2], i) => {
+    MATCHES[`${p}_W1_${i+1}`] = {
+      id: `${p}_W1_${i+1}`, house: hi, bk: 'W', round: 1, num: i+1,
+      top: { type: 'seed', index: s1 },
+      bot: { type: 'seed', index: s2 },
+    };
+  });
+  // WR2: 4 matches
+  for (let i = 0; i < 4; i++) {
+    MATCHES[`${p}_W2_${i+1}`] = {
+      id: `${p}_W2_${i+1}`, house: hi, bk: 'W', round: 2, num: i+1,
+      top: { type: 'winner', matchId: `${p}_W1_${i*2+1}` },
+      bot: { type: 'winner', matchId: `${p}_W1_${i*2+2}` },
+    };
+  }
+  // WR3: 2 matches
+  for (let i = 0; i < 2; i++) {
+    MATCHES[`${p}_W3_${i+1}`] = {
+      id: `${p}_W3_${i+1}`, house: hi, bk: 'W', round: 3, num: i+1,
+      top: { type: 'winner', matchId: `${p}_W2_${i*2+1}` },
+      bot: { type: 'winner', matchId: `${p}_W2_${i*2+2}` },
+    };
+  }
+  // WR4 (WB Final): 1 match
+  MATCHES[`${p}_W4_1`] = {
+    id: `${p}_W4_1`, house: hi, bk: 'W', round: 4, num: 1,
+    top: { type: 'winner', matchId: `${p}_W3_1` },
+    bot: { type: 'winner', matchId: `${p}_W3_2` },
+  };
+
+  // ── Losers Bracket ──
+  // LR1: 4 matches (WR1 losers, cross-paired to avoid rematches)
+  [[1,8],[2,7],[3,6],[4,5]].forEach(([a,b], i) => {
+    MATCHES[`${p}_L1_${i+1}`] = {
+      id: `${p}_L1_${i+1}`, house: hi, bk: 'L', round: 1, num: i+1,
+      top: { type: 'loser', matchId: `${p}_W1_${a}` },
+      bot: { type: 'loser', matchId: `${p}_W1_${b}` },
+    };
+  });
+  // LR2: 4 matches (LR1 winners vs WR2 losers, cross-paired)
+  [[1,4],[2,3],[3,2],[4,1]].forEach(([l,w], i) => {
+    MATCHES[`${p}_L2_${i+1}`] = {
+      id: `${p}_L2_${i+1}`, house: hi, bk: 'L', round: 2, num: i+1,
+      top: { type: 'winner', matchId: `${p}_L1_${l}` },
+      bot: { type: 'loser', matchId: `${p}_W2_${w}` },
+    };
+  });
+  // LR3: 2 matches
+  for (let i = 0; i < 2; i++) {
+    MATCHES[`${p}_L3_${i+1}`] = {
+      id: `${p}_L3_${i+1}`, house: hi, bk: 'L', round: 3, num: i+1,
+      top: { type: 'winner', matchId: `${p}_L2_${i*2+1}` },
+      bot: { type: 'winner', matchId: `${p}_L2_${i*2+2}` },
+    };
+  }
+  // LR4: 2 matches (LR3 winners vs WR3 losers, cross-paired)
+  MATCHES[`${p}_L4_1`] = {
+    id: `${p}_L4_1`, house: hi, bk: 'L', round: 4, num: 1,
+    top: { type: 'winner', matchId: `${p}_L3_1` },
+    bot: { type: 'loser', matchId: `${p}_W3_2` },
+  };
+  MATCHES[`${p}_L4_2`] = {
+    id: `${p}_L4_2`, house: hi, bk: 'L', round: 4, num: 2,
+    top: { type: 'winner', matchId: `${p}_L3_2` },
+    bot: { type: 'loser', matchId: `${p}_W3_1` },
+  };
+  // LR5: 1 match
+  MATCHES[`${p}_L5_1`] = {
+    id: `${p}_L5_1`, house: hi, bk: 'L', round: 5, num: 1,
+    top: { type: 'winner', matchId: `${p}_L4_1` },
+    bot: { type: 'winner', matchId: `${p}_L4_2` },
+  };
+  // LR6 (LB Final): 1 match (LR5 winner vs WB Final loser)
+  MATCHES[`${p}_L6_1`] = {
+    id: `${p}_L6_1`, house: hi, bk: 'L', round: 6, num: 1,
+    top: { type: 'winner', matchId: `${p}_L5_1` },
+    bot: { type: 'loser', matchId: `${p}_W4_1` },
+  };
+}
+
+function buildElite8Matches() {
+  // QF: 1-seeds vs 2-seeds from other houses, same-house on opposite sides
+  teamsData.elite8.forEach(e8 => {
+    MATCHES[e8.id] = {
+      id: e8.id, house: -1, bk: 'E', round: 1, num: 0,
+      top: { type: 'house_seed', house: e8.topHouse, seed: e8.topSeed },
+      bot: { type: 'house_seed', house: e8.bottomHouse, seed: e8.bottomSeed },
+    };
+  });
+  // SF
+  MATCHES['SF1'] = {
+    id: 'SF1', house: -1, bk: 'E', round: 2, num: 1,
+    top: { type: 'winner', matchId: 'QF1' },
+    bot: { type: 'winner', matchId: 'QF2' },
+  };
+  MATCHES['SF2'] = {
+    id: 'SF2', house: -1, bk: 'E', round: 2, num: 2,
+    top: { type: 'winner', matchId: 'QF3' },
+    bot: { type: 'winner', matchId: 'QF4' },
+  };
+  // Final
+  MATCHES['FINAL'] = {
+    id: 'FINAL', house: -1, bk: 'E', round: 3, num: 1,
+    top: { type: 'winner', matchId: 'SF1' },
+    bot: { type: 'winner', matchId: 'SF2' },
+  };
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  SLOT RESOLUTION
+// ═══════════════════════════════════════════════════════════════════
+function getSlotTeam(matchId, slot) {
+  const m = MATCHES[matchId];
+  if (!m) return null;
+  const src = slot === 'top' ? m.top : m.bot;
+  switch (src.type) {
+    case 'seed':
+      return teamsData.houses[m.house].teams[src.index];
+    case 'winner':
+      return picks[src.matchId] || null;
+    case 'loser': {
+      const pk = picks[src.matchId];
+      if (!pk) return null;
+      const t = getSlotTeam(src.matchId, 'top');
+      const b = getSlotTeam(src.matchId, 'bottom' );
+      if (pk === t) return b;
+      if (pk === b) return t;
+      return null;
+    }
+    case 'house_seed': {
+      const champMatch = src.seed === 1 ? `h${src.house}_W4_1` : `h${src.house}_L6_1`;
+      return picks[champMatch] || null;
+    }
+  }
+  return null;
+}
+
+function getSlotLabel(matchId, slot) {
+  const m = MATCHES[matchId];
+  const src = slot === 'top' ? m.top : m.bot;
+  switch (src.type) {
+    case 'winner': return `W: ${shortId(src.matchId)}`;
+    case 'loser': return `L: ${shortId(src.matchId)}`;
+    case 'house_seed': {
+      const hName = teamsData.houses[src.house].name;
+      return `${hName} #${src.seed}`;
+    }
+  }
+  return 'TBD';
+}
+
+function shortId(mid) {
+  return mid.replace(/^h\d_/, '').replace(/_/g,' ');
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  PICK LOGIC
+// ═══════════════════════════════════════════════════════════════════
+function makePick(matchId, teamName) {
+  if (!teamName) return;
+  picks[matchId] = teamName;
+  invalidateDownstream(matchId);
+  renderCurrentTab();
+  updateProgress();
+}
+
+function invalidateDownstream(changedId) {
+  for (const mid in MATCHES) {
+    const m = MATCHES[mid];
+    const refs = [m.top, m.bot];
+    let affected = false;
+    for (const r of refs) {
+      if ((r.type === 'winner' || r.type === 'loser') && r.matchId === changedId) {
+        affected = true;
+        break;
+      }
+    }
+    if (affected && picks[mid]) {
+      const t = getSlotTeam(mid, 'top');
+      const b = getSlotTeam(mid, 'bottom');
+      if (picks[mid] !== t && picks[mid] !== b) {
+        delete picks[mid];
+        invalidateDownstream(mid);
+      }
+    }
+  }
+  // Also check elite8 sources (house_seed depends on house champion matches)
+  const m = MATCHES[changedId];
+  if (m && (changedId.endsWith('_W4_1') || changedId.endsWith('_L6_1'))) {
+    for (const mid in MATCHES) {
+      const mm = MATCHES[mid];
+      for (const r of [mm.top, mm.bot]) {
+        if (r.type === 'house_seed') {
+          const champMatch = r.seed === 1 ? `h${r.house}_W4_1` : `h${r.house}_L6_1`;
+          if (champMatch === changedId && picks[mid]) {
+            const t = getSlotTeam(mid, 'top');
+            const b = getSlotTeam(mid, 'bottom');
+            if (picks[mid] !== t && picks[mid] !== b) {
+              delete picks[mid];
+              invalidateDownstream(mid);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  RENDERING - TABS
+// ═══════════════════════════════════════════════════════════════════
+function renderTabs() {
+  const el = document.getElementById('tabs');
+  let html = '';
+  teamsData.houses.forEach((h, i) => {
+    html += `<div class="tab ${i === currentTab ? 'active' : ''}" onclick="switchTab(${i})">${h.name}</div>`;
+  });
+  html += `<div class="tab ${currentTab === 4 ? 'active' : ''}" onclick="switchTab(4)">Elite 8</div>`;
+  el.innerHTML = html;
+}
+
+function switchTab(t) {
+  currentTab = t;
+  renderTabs();
+  renderCurrentTab();
+}
+
+function renderCurrentTab() {
+  const el = document.getElementById('content');
+  if (currentTab < 4) {
+    el.innerHTML = renderHouse(currentTab);
+  } else {
+    el.innerHTML = renderElite8();
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  RENDERING - HOUSE (DOUBLE ELIM)
+// ═══════════════════════════════════════════════════════════════════
+function renderHouse(hi) {
+  const house = teamsData.houses[hi];
+  const p = `h${hi}`;
+  const c = house.color;
+
+  // Gather matches by bracket and round
+  const wbRounds = [1,2,3,4].map(r =>
+    Object.values(MATCHES).filter(m => m.house === hi && m.bk === 'W' && m.round === r)
+  );
+  const lbRounds = [1,2,3,4,5,6].map(r =>
+    Object.values(MATCHES).filter(m => m.house === hi && m.bk === 'L' && m.round === r)
+  );
+
+  const wbChamp = picks[`${p}_W4_1`];
+  const lbChamp = picks[`${p}_L6_1`];
+
+  const wbLabels = ['Round 1','Round 2','Quarters','WB Final'];
+  const lbLabels = ['LB Round 1','LB Round 2','LB Round 3','LB Round 4','LB Round 5','LB Final'];
+
+  return `
+    <div class="section-title"><span class="dot" style="background:${c}"></span> Winners Bracket
+      <span class="badge" style="background:${c}22;color:${c}">Winner = 1 Seed</span></div>
+    <div class="bracket-scroll">
+      <div class="bracket-row" style="min-height:${8*40+7*8}px">
+        ${wbRounds.map((matches, ri) => {
+          const nextCount = ri < 3 ? wbRounds[ri+1]?.length : 0;
+          let cols = `<div class="round-col"><div class="round-label">${wbLabels[ri]}</div>${matches.map(m => matchHTML(m, c)).join('')}</div>`;
+          if (ri < 3) cols += connectorHTML(matches.length, nextCount);
+          return cols;
+        }).join('')}
+        <div class="conn-col"><div class="conn-single"><div class="ch"></div></div></div>
+        <div style="display:flex;flex-direction:column;justify-content:center;">
+          <div class="champion-slot ${wbChamp ? 'filled' : ''}">
+            <div class="seed-label">1 Seed</div>
+            <div class="champ-name" style="color:${wbChamp ? c : '#556'}">${wbChamp || '—'}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:24px"><span class="dot" style="background:${c}"></span> Losers Bracket
+      <span class="badge" style="background:${c}22;color:${c}">Winner = 2 Seed</span></div>
+    <div class="bracket-scroll">
+      <div class="bracket-row" style="min-height:${4*40+3*8}px">
+        ${lbRounds.map((matches, ri) => {
+          const nextCount = ri < 5 ? lbRounds[ri+1]?.length : 0;
+          let cols = `<div class="round-col"><div class="round-label">${lbLabels[ri]}</div>${matches.map(m => matchHTML(m, c)).join('')}</div>`;
+          if (ri < 5 && nextCount > 0) cols += connectorHTML(matches.length, nextCount);
+          else if (ri < 5) cols += `<div class="conn-col"><div class="conn-single"><div class="ch"></div></div></div>`;
+          return cols;
+        }).join('')}
+        <div class="conn-col"><div class="conn-single"><div class="ch"></div></div></div>
+        <div style="display:flex;flex-direction:column;justify-content:center;">
+          <div class="champion-slot ${lbChamp ? 'filled' : ''}">
+            <div class="seed-label">2 Seed</div>
+            <div class="champ-name" style="color:${lbChamp ? c : '#556'}">${lbChamp || '—'}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  RENDERING - ELITE 8
+// ═══════════════════════════════════════════════════════════════════
+function renderElite8() {
+  const qfL = ['QF1','QF2'].map(id => MATCHES[id]);
+  const qfR = ['QF3','QF4'].map(id => MATCHES[id]);
+  const sfL = [MATCHES['SF1']];
+  const sfR = [MATCHES['SF2']];
+  const fin = [MATCHES['FINAL']];
+  const champ = picks['FINAL'];
+
+  return `
+    <div class="section-title">Elite 8 — Championship Bracket</div>
+    <div class="bracket-scroll">
+      <div class="elite8-wrapper" style="min-height:240px">
+        <div class="round-col"><div class="round-label">Quarterfinals</div>${qfL.map(m => matchHTML(m, '#f5c542')).join('')}</div>
+        ${connectorHTML(2,1)}
+        <div class="round-col"><div class="round-label">Semifinal</div>${sfL.map(m => matchHTML(m, '#f5c542')).join('')}</div>
+        ${connectorHTML(1,1)}
+        <div class="round-col"><div class="round-label">Final</div>${fin.map(m => matchHTML(m, '#f5c542')).join('')}
+          <div class="elite8-center"><div class="trophy">🏆</div><div class="champ-label">Champion</div>
+            <div class="champ-name" style="color:${champ ? getTeamColor(champ) : '#f5c542'}">${champ || '—'}</div>
+          </div>
+        </div>
+        ${connectorHTML(1,1)}
+        <div class="round-col"><div class="round-label">Semifinal</div>${sfR.map(m => matchHTML(m, '#f5c542')).join('')}</div>
+        ${connectorHTML(2,1)}
+        <div class="round-col"><div class="round-label">Quarterfinals</div>${qfR.map(m => matchHTML(m, '#f5c542')).join('')}</div>
+      </div>
+    </div>
+  `;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  RENDERING - MATCH CARD
+// ═══════════════════════════════════════════════════════════════════
+function matchHTML(m, accentColor) {
+  const topTeam = getSlotTeam(m.id, 'top');
+  const botTeam = getSlotTeam(m.id, 'bottom');
+  const pk = picks[m.id];
+  return `<div class="matchup">${slotHTML(m.id, 'top', topTeam, pk, accentColor)}${slotHTML(m.id, 'bottom', botTeam, pk, accentColor)}</div>`;
+}
+
+function slotHTML(matchId, slot, team, pick, accent) {
+  if (!team) {
+    const lbl = getSlotLabel(matchId, slot);
+    return `<div class="team-slot empty"><span class="team-name" style="font-style:italic;font-size:.7rem">${esc(lbl)}</span></div>`;
+  }
+  const sel = pick === team;
+  const seed = getTeamSeed(team);
+  const col = getTeamColor(team);
+  const escaped = esc(team);
+  return `<div class="team-slot ${sel ? 'selected' : ''}" onclick="makePick('${matchId}','${escaped.replace(/'/g,"\\'")}')">
+    <span class="seed-num" style="background:${col}22;color:${col}">${seed}</span>
+    <span class="team-name">${escaped}</span>
+  </div>`;
+}
+
+function connectorHTML(fromCount, toCount) {
+  if (fromCount === toCount) {
+    // 1:1 mapping — just horizontal lines
+    let h = '';
+    for (let i = 0; i < fromCount; i++) h += `<div class="conn-single"><div class="ch"></div></div>`;
+    return `<div class="conn-col">${h}</div>`;
+  }
+  // Merge pairs: 2 from → 1 to
+  const pairs = toCount;
+  let h = '';
+  for (let i = 0; i < pairs; i++) h += `<div class="conn-pair"><div class="ct"></div><div class="cb"></div></div>`;
+  return `<div class="conn-col">${h}</div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  HELPERS
+// ═══════════════════════════════════════════════════════════════════
+function getTeamSeed(teamName) {
+  for (const h of teamsData.houses) {
+    const idx = h.teams.indexOf(teamName);
+    if (idx >= 0) return idx + 1;
+  }
+  return '';
+}
+
+function getTeamColor(teamName) {
+  for (const h of teamsData.houses) {
+    if (h.teams.includes(teamName)) return h.color;
+  }
+  return '#888';
+}
+
+function esc(s) {
+  if (!s) return '';
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function updateProgress() {
+  const total = Object.keys(MATCHES).length;
+  const made = Object.keys(picks).length;
+  const pct = total > 0 ? Math.round(made / total * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${made} / ${total} picks made`;
+  checkComplete();
+}
+
+function checkComplete() {
+  const total = Object.keys(MATCHES).length;
+  const made = Object.keys(picks).length;
+  const name = document.getElementById('playerName').value.trim();
+  document.getElementById('submitBtn').disabled = !(made === total && name);
+}
+
+document.getElementById('playerName').addEventListener('input', checkComplete);
+
+// ═══════════════════════════════════════════════════════════════════
+//  SUBMISSION
+// ═══════════════════════════════════════════════════════════════════
+async function submitPicks() {
+  const name = document.getElementById('playerName').value.trim();
+  if (!name) return;
+  const btn = document.getElementById('submitBtn');
+  const msg = document.getElementById('submitMsg');
+  btn.disabled = true;
+  btn.textContent = 'Submitting…';
+  try {
+    const res = await fetch('/api/submissions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, picks })
+    });
+    const data = await res.json();
+    if (data.success) {
+      msg.className = 'submit-msg success';
+      msg.textContent = `Bracket submitted! Good luck, ${name}!`;
+      btn.textContent = 'Submitted ✓';
+    } else throw new Error();
+  } catch (e) {
+    msg.className = 'submit-msg error';
+    msg.textContent = 'Something went wrong — please try again.';
+    btn.textContent = 'Submit Bracket';
+    btn.disabled = false;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════════════════
+async function init() {
+  const res = await fetch('/api/teams');
+  teamsData = await res.json();
+  buildAllMatches();
+  renderTabs();
+  renderCurrentTab();
+  updateProgress();
+}
+
+init();
+</script>
+</body>
+</html>
