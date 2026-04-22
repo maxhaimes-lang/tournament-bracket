@@ -58,6 +58,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 "id": str(uuid.uuid4()),
                 "name": body.get("name", "Anonymous"),
                 "picks": body.get("picks", {}),
+                "tiebreaker": body.get("tiebreaker"),
                 "timestamp": self._now(),
             }
             subs.append(entry)

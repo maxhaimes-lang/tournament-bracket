@@ -41,10 +41,8 @@
       ]
     }
   ],
-  "elite8": [
-    { "id": "QF1", "topHouse": 0, "topSeed": 1, "bottomHouse": 1, "bottomSeed": 2 },
-    { "id": "QF2", "topHouse": 2, "topSeed": 1, "bottomHouse": 3, "bottomSeed": 2 },
-    { "id": "QF3", "topHouse": 1, "topSeed": 1, "bottomHouse": 0, "bottomSeed": 2 },
-    { "id": "QF4", "topHouse": 3, "topSeed": 1, "bottomHouse": 2, "bottomSeed": 2 }
+  "final4": [
+    { "id": "SF1", "houses": [0, 3] },
+    { "id": "SF2", "houses": [1, 2] }
   ]
 }

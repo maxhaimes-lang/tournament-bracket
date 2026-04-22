@@ -7,78 +7,70 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#0f1923;color:#e0e0e0;min-height:100vh;padding:24px}
-h1{font-size:1.5rem;color:#f5c542;margin-bottom:4px}
-.subtitle{color:#667788;font-size:.85rem;margin-bottom:20px}
-
-/* Top tabs */
-.top-tabs{display:flex;gap:0;border-bottom:2px solid #1a2636;margin-bottom:20px;flex-wrap:wrap}
-.top-tab{padding:10px 20px;cursor:pointer;font-size:.85rem;font-weight:600;color:#667788;border-bottom:2px solid transparent;margin-bottom:-2px;transition:color .15s}
+h1{font-size:1.4rem;color:#f5c542;margin-bottom:4px}
+.subtitle{color:#667788;font-size:.8rem;margin-bottom:20px}
+.top-tabs{display:flex;gap:0;border-bottom:2px solid #1a2636;margin-bottom:16px;flex-wrap:wrap}
+.top-tab{padding:10px 20px;cursor:pointer;font-size:.8rem;font-weight:600;color:#667788;border-bottom:2px solid transparent;margin-bottom:-2px}
 .top-tab:hover{color:#aabbcc}
 .top-tab.active{color:#f5c542;border-bottom-color:#f5c542}
-.panel{display:none}
-.panel.active{display:block}
-
-/* Sub-tabs (houses) */
-.sub-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.sub-tab{padding:6px 16px;cursor:pointer;font-size:.8rem;font-weight:600;border-radius:16px;background:#1a2636;color:#667788;border:1px solid #2a3a4a;transition:all .15s}
-.sub-tab:hover{color:#aabbcc;border-color:#3a4a5a}
+.panel{display:none}.panel.active{display:block}
+.sub-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.sub-tab{padding:5px 14px;cursor:pointer;font-size:.75rem;font-weight:600;border-radius:14px;background:#1a2636;color:#667788;border:1px solid #2a3a4a}
+.sub-tab:hover{color:#aabbcc}
 .sub-tab.active{background:#f5c54222;color:#f5c542;border-color:#f5c542}
 
-/* Teams editor */
-.teams-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:16px}
-.team-input-row{display:flex;align-items:center;gap:8px}
-.team-input-row .seed{font-size:.75rem;color:#667788;width:20px;text-align:right}
-.team-input-row input{flex:1;padding:6px 10px;border-radius:5px;border:1px solid #2a3a4a;background:#0f1923;color:#e0e0e0;font-size:.85rem;outline:none}
+/* Teams */
+.teams-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-bottom:14px}
+.team-input-row{display:flex;align-items:center;gap:6px}
+.team-input-row .seed{font-size:.7rem;color:#667788;width:18px;text-align:right}
+.team-input-row input{flex:1;padding:5px 8px;border-radius:4px;border:1px solid #2a3a4a;background:#0f1923;color:#e0e0e0;font-size:.8rem;outline:none}
 .team-input-row input:focus{border-color:#f5c542}
+.house-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.house-header input[type="text"]{padding:5px 8px;border-radius:4px;border:1px solid #2a3a4a;background:#0f1923;color:#e0e0e0;font-size:.95rem;font-weight:600;outline:none;width:180px}
+.house-header input[type="color"]{width:32px;height:32px;border:none;cursor:pointer;border-radius:4px}
 
-/* House config */
-.house-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.house-header input[type="text"]{padding:6px 10px;border-radius:5px;border:1px solid #2a3a4a;background:#0f1923;color:#e0e0e0;font-size:1rem;font-weight:600;outline:none;width:200px}
-.house-header input[type="color"]{width:36px;height:36px;border:none;cursor:pointer;border-radius:4px}
+/* Results */
+.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-bottom:14px}
+.result-card{background:#1a2636;border-radius:6px;padding:12px;border:1px solid #2a3a4a}
+.result-card h4{font-size:.7rem;color:#667788;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+.result-card .team-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.result-card .team-label{font-size:.8rem;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.result-card .team-label.tbd{color:#556;font-style:italic}
+.score-input{width:50px;padding:5px;border-radius:4px;border:1px solid #2a3a4a;background:#0f1923;color:#e0e0e0;font-size:.9rem;text-align:center;outline:none}
+.score-input:focus{border-color:#f5c542}
+.score-input:disabled{opacity:.3}
+.game-target{font-size:.6rem;color:#556;margin-bottom:4px}
+.series-section{margin-top:6px;padding-top:6px;border-top:1px solid #222d3a}
+.series-section .game-header{font-size:.65rem;color:#8899aa;margin:4px 0 2px;font-weight:600}
+.winner-display{font-size:.75rem;font-weight:600;color:#4ade80;margin-top:4px;padding:4px 8px;background:#1e3a2833;border-radius:4px}
 
-/* Results section */
-.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:16px}
-.result-card{background:#1a2636;border-radius:8px;padding:12px;border:1px solid #2a3a4a}
-.result-card h4{font-size:.75rem;color:#667788;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
-.result-opt{display:flex;align-items:center;padding:8px 10px;border-radius:5px;cursor:pointer;margin-bottom:4px;border:1px solid #2a3a4a;transition:background .15s}
-.result-opt:hover{background:#243040}
-.result-opt.selected{background:#1e3a28;border-color:#4ade80}
-.result-opt.tbd{opacity:.35;cursor:not-allowed}
-.result-opt .rname{font-size:.85rem}
-
-/* Submissions table */
-.sub-table{width:100%;border-collapse:collapse;margin-bottom:16px}
-.sub-table th,.sub-table td{padding:8px 10px;text-align:left;border-bottom:1px solid #1a2636;font-size:.8rem}
-.sub-table th{background:#1a2636;color:#8899aa;font-size:.65rem;text-transform:uppercase;letter-spacing:1px;position:sticky;top:0}
+/* Submissions */
+.sub-table{width:100%;border-collapse:collapse;margin-bottom:14px}
+.sub-table th,.sub-table td{padding:7px 8px;text-align:left;border-bottom:1px solid #1a2636;font-size:.75rem}
+.sub-table th{background:#1a2636;color:#8899aa;font-size:.6rem;text-transform:uppercase;letter-spacing:1px;position:sticky;top:0}
 .sub-table tr:hover td{background:#1a263655}
-.score-badge{display:inline-flex;align-items:center;justify-content:center;background:#f5c54233;color:#f5c542;padding:2px 10px;border-radius:12px;font-weight:700;font-size:.8rem}
-.correct{color:#4ade80}
-.incorrect{color:#f87171}
-.pending-pick{color:#667788}
-.del-btn{background:none;border:1px solid #5a2a2a;color:#f87171;padding:3px 8px;border-radius:4px;cursor:pointer;font-size:.7rem}
+.score-badge{display:inline-flex;align-items:center;background:#f5c54233;color:#f5c542;padding:2px 8px;border-radius:10px;font-weight:700;font-size:.75rem}
+.del-btn{background:none;border:1px solid #5a2a2a;color:#f87171;padding:2px 6px;border-radius:3px;cursor:pointer;font-size:.65rem}
 .del-btn:hover{background:#3a1e1e}
+.detail-row{display:none}.detail-row.open{display:table-row}
+.detail-cell{padding:10px;background:#141e2a}
+.picks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px;font-size:.7rem}
+.pick-item{padding:3px 6px;border-radius:3px;background:#1a2636}
+.correct{color:#4ade80}.incorrect{color:#f87171}.pending-pick{color:#667788}
 
-/* Buttons */
-.btn{padding:10px 24px;border:none;border-radius:6px;font-weight:600;cursor:pointer;font-size:.85rem;transition:opacity .15s}
+.btn{padding:8px 20px;border:none;border-radius:5px;font-weight:600;cursor:pointer;font-size:.8rem}
 .btn:hover{opacity:.85}
 .btn-primary{background:#f5c542;color:#1a1a1a}
 .btn-danger{background:#e74c3c;color:#fff}
-.save-msg{display:inline-block;margin-left:12px;font-size:.8rem;color:#4ade80;opacity:0;transition:opacity .3s}
+.save-msg{display:inline-block;margin-left:10px;font-size:.75rem;color:#4ade80;opacity:0;transition:opacity .3s}
 .save-msg.show{opacity:1}
-.empty-state{text-align:center;padding:40px;color:#556677;font-size:.9rem}
-
-/* Expandable detail */
-.detail-row{display:none}
-.detail-row.open{display:table-row}
-.detail-cell{padding:12px;background:#141e2a}
-.picks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;font-size:.78rem}
-.pick-item{padding:4px 8px;border-radius:4px;background:#1a2636}
+.empty-state{text-align:center;padding:36px;color:#556677;font-size:.85rem}
 </style>
 </head>
 <body>
 
 <h1>Admin Panel</h1>
-<p class="subtitle">Manage teams, enter results, and view all submissions</p>
+<p class="subtitle">Manage teams, enter scores, and view submissions</p>
 
 <div class="top-tabs">
   <div class="top-tab active" onclick="topTab('teams')">Teams</div>
@@ -86,315 +78,325 @@ h1{font-size:1.5rem;color:#f5c542;margin-bottom:4px}
   <div class="top-tab" onclick="topTab('submissions')">Submissions</div>
 </div>
 
-<!-- ═══ TEAMS ═══ -->
 <div class="panel active" id="panel-teams">
   <div class="sub-tabs" id="teamsSubTabs"></div>
   <div id="teamsEditor"></div>
-  <div style="margin-top:16px">
-    <button class="btn btn-primary" onclick="saveTeams()">Save All Teams</button>
-    <span class="save-msg" id="teamsSaveMsg">Saved!</span>
-  </div>
+  <div style="margin-top:14px"><button class="btn btn-primary" onclick="saveTeams()">Save All Teams</button><span class="save-msg" id="teamsSaveMsg">Saved!</span></div>
 </div>
 
-<!-- ═══ RESULTS ═══ -->
 <div class="panel" id="panel-results">
-  <p style="color:#8899aa;font-size:.85rem;margin-bottom:12px">Click the winning team for each match. Later rounds unlock as earlier games are decided.</p>
+  <p style="color:#8899aa;font-size:.8rem;margin-bottom:10px">Enter scores for each match. Winners are auto-determined. WB games to 6, LB games to 4.</p>
   <div class="sub-tabs" id="resultsSubTabs"></div>
   <div id="resultsEditor"></div>
-  <div style="margin-top:16px">
+  <div style="margin-top:14px">
     <button class="btn btn-primary" onclick="saveResults()">Save Results</button>
     <button class="btn btn-danger" style="margin-left:8px" onclick="clearResults()">Clear All</button>
     <span class="save-msg" id="resultsSaveMsg">Saved!</span>
   </div>
 </div>
 
-<!-- ═══ SUBMISSIONS ═══ -->
-<div class="panel" id="panel-submissions">
-  <div id="submissionsArea"></div>
-</div>
+<div class="panel" id="panel-submissions"><div id="submissionsArea"></div></div>
 
 <script>
-let teamsData = null;
-let results = {};
-let submissions = [];
-let activeTeamHouse = 0;
-let activeResultHouse = 0; // 0-3 = houses, 4 = elite8
+let teamsData=null,results={},submissions=[];
+let activeTeamHouse=0,activeResultTab=0;
+const MATCHES={};
 
-// ═══ BRACKET STRUCTURE (same as main page) ═══
-const MATCHES = {};
+// ═══ BRACKET STRUCTURE (same as main) ═══
+function buildAllMatches(){for(let h=0;h<4;h++)buildHouseMatches(h);buildFinal4Matches();}
 
-function buildAllMatches() {
-  for (let h = 0; h < 4; h++) buildHouseMatches(h);
-  buildElite8Matches();
+function buildHouseMatches(hi){
+  const p=`h${hi}`;
+  const seedPairs=[[0,15],[7,8],[4,11],[3,12],[5,10],[2,13],[6,9],[1,14]];
+  seedPairs.forEach(([s1,s2],i)=>{MATCHES[`${p}_W1_${i+1}`]={id:`${p}_W1_${i+1}`,house:hi,bk:'W',round:1,num:i+1,top:{type:'seed',index:s1},bot:{type:'seed',index:s2}};});
+  for(let i=0;i<4;i++)MATCHES[`${p}_W2_${i+1}`]={id:`${p}_W2_${i+1}`,house:hi,bk:'W',round:2,num:i+1,top:{type:'winner',matchId:`${p}_W1_${i*2+1}`},bot:{type:'winner',matchId:`${p}_W1_${i*2+2}`}};
+  for(let i=0;i<2;i++)MATCHES[`${p}_W3_${i+1}`]={id:`${p}_W3_${i+1}`,house:hi,bk:'W',round:3,num:i+1,top:{type:'winner',matchId:`${p}_W2_${i*2+1}`},bot:{type:'winner',matchId:`${p}_W2_${i*2+2}`}};
+  MATCHES[`${p}_W4_1`]={id:`${p}_W4_1`,house:hi,bk:'W',round:4,num:1,top:{type:'winner',matchId:`${p}_W3_1`},bot:{type:'winner',matchId:`${p}_W3_2`}};
+  [[1,8],[2,7],[3,6],[4,5]].forEach(([a,b],i)=>{MATCHES[`${p}_L1_${i+1}`]={id:`${p}_L1_${i+1}`,house:hi,bk:'L',round:1,num:i+1,top:{type:'loser',matchId:`${p}_W1_${a}`},bot:{type:'loser',matchId:`${p}_W1_${b}`}};});
+  [[1,4],[2,3],[3,2],[4,1]].forEach(([l,w],i)=>{MATCHES[`${p}_L2_${i+1}`]={id:`${p}_L2_${i+1}`,house:hi,bk:'L',round:2,num:i+1,top:{type:'winner',matchId:`${p}_L1_${l}`},bot:{type:'loser',matchId:`${p}_W2_${w}`}};});
+  for(let i=0;i<2;i++)MATCHES[`${p}_L3_${i+1}`]={id:`${p}_L3_${i+1}`,house:hi,bk:'L',round:3,num:i+1,top:{type:'winner',matchId:`${p}_L2_${i*2+1}`},bot:{type:'winner',matchId:`${p}_L2_${i*2+2}`}};
+  MATCHES[`${p}_L4_1`]={id:`${p}_L4_1`,house:hi,bk:'L',round:4,num:1,top:{type:'winner',matchId:`${p}_L3_1`},bot:{type:'loser',matchId:`${p}_W3_2`}};
+  MATCHES[`${p}_L4_2`]={id:`${p}_L4_2`,house:hi,bk:'L',round:4,num:2,top:{type:'winner',matchId:`${p}_L3_2`},bot:{type:'loser',matchId:`${p}_W3_1`}};
+  MATCHES[`${p}_L5_1`]={id:`${p}_L5_1`,house:hi,bk:'L',round:5,num:1,top:{type:'winner',matchId:`${p}_L4_1`},bot:{type:'winner',matchId:`${p}_L4_2`}};
+  MATCHES[`${p}_L6_1`]={id:`${p}_L6_1`,house:hi,bk:'L',round:6,num:1,top:{type:'winner',matchId:`${p}_L5_1`},bot:{type:'loser',matchId:`${p}_W4_1`}};
+  MATCHES[`${p}_HF`]={id:`${p}_HF`,house:hi,bk:'H',round:1,num:1,top:{type:'winner',matchId:`${p}_W4_1`},bot:{type:'winner',matchId:`${p}_L6_1`}};
 }
 
-function buildHouseMatches(hi) {
-  const p = `h${hi}`;
-  const seedPairs = [[0,15],[7,8],[4,11],[3,12],[5,10],[2,13],[6,9],[1,14]];
-  seedPairs.forEach(([s1,s2],i) => {
-    MATCHES[`${p}_W1_${i+1}`] = { id:`${p}_W1_${i+1}`, house:hi, bk:'W', round:1, num:i+1,
-      top:{type:'seed',index:s1}, bot:{type:'seed',index:s2} };
-  });
-  for (let i=0;i<4;i++) MATCHES[`${p}_W2_${i+1}`] = { id:`${p}_W2_${i+1}`, house:hi, bk:'W', round:2, num:i+1,
-    top:{type:'winner',matchId:`${p}_W1_${i*2+1}`}, bot:{type:'winner',matchId:`${p}_W1_${i*2+2}`} };
-  for (let i=0;i<2;i++) MATCHES[`${p}_W3_${i+1}`] = { id:`${p}_W3_${i+1}`, house:hi, bk:'W', round:3, num:i+1,
-    top:{type:'winner',matchId:`${p}_W2_${i*2+1}`}, bot:{type:'winner',matchId:`${p}_W2_${i*2+2}`} };
-  MATCHES[`${p}_W4_1`] = { id:`${p}_W4_1`, house:hi, bk:'W', round:4, num:1,
-    top:{type:'winner',matchId:`${p}_W3_1`}, bot:{type:'winner',matchId:`${p}_W3_2`} };
-
-  [[1,8],[2,7],[3,6],[4,5]].forEach(([a,b],i) => {
-    MATCHES[`${p}_L1_${i+1}`] = { id:`${p}_L1_${i+1}`, house:hi, bk:'L', round:1, num:i+1,
-      top:{type:'loser',matchId:`${p}_W1_${a}`}, bot:{type:'loser',matchId:`${p}_W1_${b}`} };
-  });
-  [[1,4],[2,3],[3,2],[4,1]].forEach(([l,w],i) => {
-    MATCHES[`${p}_L2_${i+1}`] = { id:`${p}_L2_${i+1}`, house:hi, bk:'L', round:2, num:i+1,
-      top:{type:'winner',matchId:`${p}_L1_${l}`}, bot:{type:'loser',matchId:`${p}_W2_${w}`} };
-  });
-  for (let i=0;i<2;i++) MATCHES[`${p}_L3_${i+1}`] = { id:`${p}_L3_${i+1}`, house:hi, bk:'L', round:3, num:i+1,
-    top:{type:'winner',matchId:`${p}_L2_${i*2+1}`}, bot:{type:'winner',matchId:`${p}_L2_${i*2+2}`} };
-  MATCHES[`${p}_L4_1`] = { id:`${p}_L4_1`, house:hi, bk:'L', round:4, num:1,
-    top:{type:'winner',matchId:`${p}_L3_1`}, bot:{type:'loser',matchId:`${p}_W3_2`} };
-  MATCHES[`${p}_L4_2`] = { id:`${p}_L4_2`, house:hi, bk:'L', round:4, num:2,
-    top:{type:'winner',matchId:`${p}_L3_2`}, bot:{type:'loser',matchId:`${p}_W3_1`} };
-  MATCHES[`${p}_L5_1`] = { id:`${p}_L5_1`, house:hi, bk:'L', round:5, num:1,
-    top:{type:'winner',matchId:`${p}_L4_1`}, bot:{type:'winner',matchId:`${p}_L4_2`} };
-  MATCHES[`${p}_L6_1`] = { id:`${p}_L6_1`, house:hi, bk:'L', round:6, num:1,
-    top:{type:'winner',matchId:`${p}_L5_1`}, bot:{type:'loser',matchId:`${p}_W4_1`} };
+function buildFinal4Matches(){
+  teamsData.final4.forEach(sf=>{MATCHES[sf.id]={id:sf.id,house:-1,bk:'F',round:1,num:0,top:{type:'house_champ',house:sf.houses[0]},bot:{type:'house_champ',house:sf.houses[1]}};});
+  MATCHES['CHAMP']={id:'CHAMP',house:-1,bk:'F',round:2,num:1,top:{type:'winner',matchId:'SF1'},bot:{type:'winner',matchId:'SF2'}};
 }
 
-function buildElite8Matches() {
-  teamsData.elite8.forEach(e => {
-    MATCHES[e.id] = { id:e.id, house:-1, bk:'E', round:1, num:0,
-      top:{type:'house_seed',house:e.topHouse,seed:e.topSeed},
-      bot:{type:'house_seed',house:e.bottomHouse,seed:e.bottomSeed} };
-  });
-  MATCHES['SF1'] = { id:'SF1',house:-1,bk:'E',round:2,num:1,
-    top:{type:'winner',matchId:'QF1'}, bot:{type:'winner',matchId:'QF2'} };
-  MATCHES['SF2'] = { id:'SF2',house:-1,bk:'E',round:2,num:2,
-    top:{type:'winner',matchId:'QF3'}, bot:{type:'winner',matchId:'QF4'} };
-  MATCHES['FINAL'] = { id:'FINAL',house:-1,bk:'E',round:3,num:1,
-    top:{type:'winner',matchId:'SF1'}, bot:{type:'winner',matchId:'SF2'} };
-}
-
-function getSlotTeamForResults(matchId, slot) {
-  const m = MATCHES[matchId];
-  if (!m) return null;
-  const src = slot === 'top' ? m.top : m.bot;
-  switch (src.type) {
-    case 'seed': return teamsData.houses[m.house].teams[src.index];
-    case 'winner': return results[src.matchId] || null;
-    case 'loser': {
-      const pk = results[src.matchId];
-      if (!pk) return null;
-      const t = getSlotTeamForResults(src.matchId,'top');
-      const b = getSlotTeamForResults(src.matchId,'bottom');
-      return pk === t ? b : (pk === b ? t : null);
-    }
-    case 'house_seed': {
-      const cm = src.seed === 1 ? `h${src.house}_W4_1` : `h${src.house}_L6_1`;
-      return results[cm] || null;
-    }
+function getSlotTeamR(matchId,slot){
+  const m=MATCHES[matchId];if(!m)return null;
+  const src=slot==='top'?m.top:m.bot;
+  switch(src.type){
+    case 'seed':return teamsData.houses[m.house].teams[src.index];
+    case 'winner':return getResultWinner(src.matchId);
+    case 'loser':{const w=getResultWinner(src.matchId);if(!w)return null;const t=getSlotTeamR(src.matchId,'top'),b=getSlotTeamR(src.matchId,'bottom');return w===t?b:(w===b?t:null);}
+    case 'house_champ':return getResultWinner(`h${src.house}_HF`);
   }
   return null;
 }
 
-// ═══ TAB SWITCHING ═══
-function topTab(name) {
-  document.querySelectorAll('.top-tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  document.querySelector(`.top-tab[onclick*="${name}"]`).classList.add('active');
-  document.getElementById(`panel-${name}`).classList.add('active');
-  if (name === 'submissions') loadSubmissions();
-  if (name === 'results') renderResultsTab();
+function getResultWinner(matchId){
+  const r=results[matchId];if(!r)return null;
+  const t=getSlotTeamR(matchId,'top'),b=getSlotTeamR(matchId,'bottom');
+  if(!t||!b)return null;
+  if(matchId.endsWith('_HF')){let tw=1,bw=0;for(const g of r){if(!g)break;g[0]>g[1]?tw++:bw++;if(tw>=2||bw>=2)break;}return tw>=2?t:(bw>=2?b:null);}
+  if(matchId==='CHAMP'){let tw=0,bw=0;for(const s of r){if(!s)break;s[0]>s[1]?tw++:bw++;if(tw>=2||bw>=2)break;}return tw>=2?t:(bw>=2?b:null);}
+  if(Array.isArray(r)&&r.length===2&&typeof r[0]==='number')return r[0]>r[1]?t:b;
+  return null;
 }
 
-// ═══ TEAMS EDITOR ═══
-function renderTeamsTab() {
-  const tabs = document.getElementById('teamsSubTabs');
-  tabs.innerHTML = teamsData.houses.map((h,i) =>
-    `<div class="sub-tab ${i===activeTeamHouse?'active':''}" onclick="activeTeamHouse=${i};renderTeamsTab()">${h.name}</div>`
-  ).join('');
+function getPoints(matchId){
+  const m=MATCHES[matchId];if(!m)return 0;
+  if(m.bk==='W')return[10,20,40,80][m.round-1]||0;
+  if(m.bk==='L')return[10,20,20,40,40,80][m.round-1]||0;
+  if(m.bk==='H')return 160;
+  if(m.bk==='F')return m.round===1?320:640;
+  return 0;
+}
 
-  const h = teamsData.houses[activeTeamHouse];
-  const ed = document.getElementById('teamsEditor');
-  ed.innerHTML = `
+// ═══ TAB SWITCHING ═══
+function topTab(name){
+  document.querySelectorAll('.top-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelector(`.top-tab[onclick*="${name}"]`).classList.add('active');
+  document.getElementById(`panel-${name}`).classList.add('active');
+  if(name==='submissions')loadSubmissions();
+  if(name==='results')renderResultsTab();
+}
+
+// ═══ TEAMS ═══
+function renderTeamsTab(){
+  const tabs=document.getElementById('teamsSubTabs');
+  tabs.innerHTML=teamsData.houses.map((h,i)=>`<div class="sub-tab ${i===activeTeamHouse?'active':''}" onclick="activeTeamHouse=${i};renderTeamsTab()">${h.name}</div>`).join('');
+  const h=teamsData.houses[activeTeamHouse];
+  document.getElementById('teamsEditor').innerHTML=`
     <div class="house-header">
       <input type="text" value="${h.name}" onchange="teamsData.houses[${activeTeamHouse}].name=this.value;renderTeamsTab()">
       <input type="color" value="${h.color}" onchange="teamsData.houses[${activeTeamHouse}].color=this.value">
     </div>
-    <div class="teams-grid">
-      ${h.teams.map((t,i) => `
-        <div class="team-input-row">
-          <span class="seed">${i+1}</span>
-          <input value="${t}" onchange="teamsData.houses[${activeTeamHouse}].teams[${i}]=this.value">
-        </div>
-      `).join('')}
-    </div>
-  `;
+    <div class="teams-grid">${h.teams.map((t,i)=>`<div class="team-input-row"><span class="seed">${i+1}</span><input value="${t}" onchange="teamsData.houses[${activeTeamHouse}].teams[${i}]=this.value"></div>`).join('')}</div>`;
 }
 
-async function saveTeams() {
+async function saveTeams(){
   await fetch('/api/teams',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(teamsData)});
   flash('teamsSaveMsg');
 }
 
-// ═══ RESULTS EDITOR ═══
-function renderResultsTab() {
-  const tabs = document.getElementById('resultsSubTabs');
-  let html = '';
-  teamsData.houses.forEach((h,i) => {
-    html += `<div class="sub-tab ${i===activeResultHouse?'active':''}" onclick="activeResultHouse=${i};renderResultsTab()">${h.name}</div>`;
-  });
-  html += `<div class="sub-tab ${activeResultHouse===4?'active':''}" onclick="activeResultHouse=4;renderResultsTab()">Elite 8</div>`;
-  tabs.innerHTML = html;
+// ═══ RESULTS ═══
+function renderResultsTab(){
+  const tabs=document.getElementById('resultsSubTabs');
+  let h='';
+  teamsData.houses.forEach((house,i)=>{h+=`<div class="sub-tab ${i===activeResultTab?'active':''}" onclick="activeResultTab=${i};renderResultsTab()">${house.name}</div>`;});
+  h+=`<div class="sub-tab ${activeResultTab===4?'active':''}" onclick="activeResultTab=4;renderResultsTab()">Final 4</div>`;
+  tabs.innerHTML=h;
 
-  const ed = document.getElementById('resultsEditor');
+  const ed=document.getElementById('resultsEditor');
   let matchIds;
-  if (activeResultHouse < 4) {
-    const p = `h${activeResultHouse}`;
-    matchIds = Object.keys(MATCHES).filter(k => k.startsWith(p));
+  if(activeResultTab<4){
+    const p=`h${activeResultTab}`;
+    matchIds=Object.keys(MATCHES).filter(k=>k.startsWith(p));
   } else {
-    matchIds = ['QF1','QF2','QF3','QF4','SF1','SF2','FINAL'];
+    matchIds=['SF1','SF2','CHAMP'];
   }
 
-  // Group by bracket type and round
-  const groups = {};
-  matchIds.forEach(mid => {
-    const m = MATCHES[mid];
-    const key = m.bk === 'W' ? `Winners R${m.round}` : m.bk === 'L' ? `Losers R${m.round}` : m.round === 1 ? 'Quarterfinals' : m.round === 2 ? 'Semifinals' : 'Final';
-    if (!groups[key]) groups[key] = [];
+  // Group by type
+  const groups={};
+  matchIds.forEach(mid=>{
+    const m=MATCHES[mid];
+    let key;
+    if(m.bk==='W') key=`Winners R${m.round}`;
+    else if(m.bk==='L') key=`Losers R${m.round}`;
+    else if(m.bk==='H') key='House Final';
+    else if(m.round===1) key='Semifinals';
+    else key='Championship';
+    if(!groups[key])groups[key]=[];
     groups[key].push(mid);
   });
 
-  ed.innerHTML = Object.entries(groups).map(([label, mids]) => `
-    <h3 style="font-size:.9rem;color:#8899aa;margin:16px 0 8px">${label}</h3>
-    <div class="results-grid">
-      ${mids.map(mid => {
-        const t = getSlotTeamForResults(mid,'top');
-        const b = getSlotTeamForResults(mid,'bottom');
-        const isTBDt = !t, isTBDb = !b;
-        return `<div class="result-card">
-          <h4>${mid.replace(/^h\d_/,'').replace(/_/g,' ')}</h4>
-          <div class="result-opt ${results[mid]===t&&t?'selected':''} ${isTBDt?'tbd':''}"
-               onclick="${isTBDt?'':`setResult('${mid}','${(t||'').replace(/'/g,"\\'")}')`}">
-            <span class="rname">${t||'TBD'}</span>
-          </div>
-          <div class="result-opt ${results[mid]===b&&b?'selected':''} ${isTBDb?'tbd':''}"
-               onclick="${isTBDb?'':`setResult('${mid}','${(b||'').replace(/'/g,"\\'")}')`}">
-            <span class="rname">${b||'TBD'}</span>
-          </div>
-        </div>`;
-      }).join('')}
-    </div>
-  `).join('');
+  ed.innerHTML=Object.entries(groups).map(([label,mids])=>{
+    const firstM=MATCHES[mids[0]];
+    let target='';
+    if(firstM.bk==='W')target='Game to 6 (win by 2, cap 7)';
+    else if(firstM.bk==='L')target='Game to 4 (win by 2, cap 5)';
+    else if(firstM.bk==='H')target='Best of 3 series (WB starts 1-0)';
+    else if(firstM.bk==='F'&&firstM.round===1)target='1 set to 6 (win by 2, cap 7)';
+    else if(firstM.bk==='F')target='Best of 3 sets, each to 4 (win by 2, cap 5)';
+
+    return `<h3 style="font-size:.85rem;color:#8899aa;margin:14px 0 4px">${label}</h3>
+    <div class="game-target">${target}</div>
+    <div class="results-grid">${mids.map(mid=>renderResultCard(mid)).join('')}</div>`;
+  }).join('');
 }
 
-function setResult(matchId, team) {
-  results[matchId] = team;
+function renderResultCard(mid){
+  const m=MATCHES[mid];
+  const t=getSlotTeamR(mid,'top'),b=getSlotTeamR(mid,'bottom');
+  const isTBD=!t||!b;
+  const w=getResultWinner(mid);
+
+  // House Final — series input
+  if(mid.endsWith('_HF')){
+    const r=results[mid]||[null,null];
+    return `<div class="result-card">
+      <h4>${mid.replace(/^h\d_/,'').replace(/_/g,' ')} (160 pts)</h4>
+      <div class="team-row"><span class="team-label ${isTBD?'tbd':''}">${t||'TBD'}</span><span style="font-size:.6rem;color:#4ade80">(WB, starts 1-0)</span></div>
+      <div class="team-row"><span class="team-label ${isTBD?'tbd':''}">${b||'TBD'}</span><span style="font-size:.6rem;color:#8899aa">(LB)</span></div>
+      <div class="series-section">
+        ${[0,1].map(gi=>{
+          const g=r[gi]||[null,null];
+          return `<div class="game-header">Game ${gi+1}${gi===0?' (must play)':' (if needed)'}</div>
+          <div class="team-row">
+            <span class="team-label" style="font-size:.75rem">${t||'—'}</span>
+            <input class="score-input" type="number" min="0" max="7" value="${g[0]!=null?g[0]:''}" ${isTBD?'disabled':''} onchange="setSeriesScore('${mid}',${gi},0,this.value)">
+          </div>
+          <div class="team-row">
+            <span class="team-label" style="font-size:.75rem">${b||'—'}</span>
+            <input class="score-input" type="number" min="0" max="7" value="${g[1]!=null?g[1]:''}" ${isTBD?'disabled':''} onchange="setSeriesScore('${mid}',${gi},1,this.value)">
+          </div>`;
+        }).join('')}
+      </div>
+      ${w?`<div class="winner-display">Winner: ${w}</div>`:''}
+    </div>`;
+  }
+
+  // Championship — sets input
+  if(mid==='CHAMP'){
+    const r=results[mid]||[null,null,null];
+    return `<div class="result-card">
+      <h4>Championship (640 pts)</h4>
+      <div class="team-row"><span class="team-label ${isTBD?'tbd':''}">${t||'TBD'}</span></div>
+      <div class="team-row"><span class="team-label ${isTBD?'tbd':''}">${b||'TBD'}</span></div>
+      <div class="series-section">
+        ${[0,1,2].map(si=>{
+          const s=r[si]||[null,null];
+          return `<div class="game-header">Set ${si+1}${si<2?' (must play)':' (if needed)'}</div>
+          <div class="team-row">
+            <span class="team-label" style="font-size:.75rem">${t||'—'}</span>
+            <input class="score-input" type="number" min="0" max="5" value="${s[0]!=null?s[0]:''}" ${isTBD?'disabled':''} onchange="setSeriesScore('${mid}',${si},0,this.value)">
+          </div>
+          <div class="team-row">
+            <span class="team-label" style="font-size:.75rem">${b||'—'}</span>
+            <input class="score-input" type="number" min="0" max="5" value="${s[1]!=null?s[1]:''}" ${isTBD?'disabled':''} onchange="setSeriesScore('${mid}',${si},1,this.value)">
+          </div>`;
+        }).join('')}
+      </div>
+      ${w?`<div class="winner-display">Winner: ${w}</div>`:''}
+    </div>`;
+  }
+
+  // Regular match — simple score input
+  const r=results[mid]||[null,null];
+  const pts=getPoints(mid);
+  return `<div class="result-card">
+    <h4>${mid.replace(/^h\d_/,'').replace(/_/g,' ')} (${pts} pts)</h4>
+    <div class="team-row">
+      <span class="team-label ${isTBD?'tbd':''}">${t||'TBD'}</span>
+      <input class="score-input" type="number" min="0" max="10" value="${r[0]!=null?r[0]:''}" ${isTBD?'disabled':''} onchange="setScore('${mid}',0,this.value)">
+    </div>
+    <div class="team-row">
+      <span class="team-label ${isTBD?'tbd':''}">${b||'TBD'}</span>
+      <input class="score-input" type="number" min="0" max="10" value="${r[1]!=null?r[1]:''}" ${isTBD?'disabled':''} onchange="setScore('${mid}',1,this.value)">
+    </div>
+    ${w?`<div class="winner-display">Winner: ${w}</div>`:''}
+  </div>`;
+}
+
+function setScore(mid,idx,val){
+  const v=val===''?null:parseInt(val);
+  if(!results[mid])results[mid]=[null,null];
+  results[mid][idx]=v;
   renderResultsTab();
 }
 
-async function saveResults() {
-  await fetch('/api/results',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(results)});
+function setSeriesScore(mid,gameIdx,teamIdx,val){
+  const v=val===''?null:parseInt(val);
+  const maxGames=mid==='CHAMP'?3:2;
+  if(!results[mid]){results[mid]=[];for(let i=0;i<maxGames;i++)results[mid].push(null);}
+  if(!results[mid][gameIdx])results[mid][gameIdx]=[null,null];
+  results[mid][gameIdx][teamIdx]=v;
+  renderResultsTab();
+}
+
+async function saveResults(){
+  // Clean out null-only entries
+  const cleaned={};
+  for(const[k,v] of Object.entries(results)){
+    if(v===null)continue;
+    if(Array.isArray(v)){
+      if(typeof v[0]==='number'&&v[0]!=null){cleaned[k]=v;}
+      else if(Array.isArray(v)){
+        const valid=v.filter(g=>g&&(g[0]!=null||g[1]!=null));
+        if(valid.length>0)cleaned[k]=v;
+      }
+    }
+  }
+  await fetch('/api/results',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(cleaned)});
   flash('resultsSaveMsg');
 }
 
-function clearResults() {
-  if (!confirm('Clear ALL results?')) return;
-  results = {};
-  renderResultsTab();
-  saveResults();
+function clearResults(){
+  if(!confirm('Clear ALL results?'))return;
+  results={};renderResultsTab();saveResults();
 }
 
 // ═══ SUBMISSIONS ═══
-async function loadSubmissions() {
-  const [sRes, rRes] = await Promise.all([fetch('/api/submissions'), fetch('/api/results')]);
-  submissions = await sRes.json();
-  results = await rRes.json();
+async function loadSubmissions(){
+  const[sRes,rRes]=await Promise.all([fetch('/api/submissions'),fetch('/api/results')]);
+  submissions=await sRes.json();results=await rRes.json();
   renderSubmissions();
 }
 
-function renderSubmissions() {
-  const area = document.getElementById('submissionsArea');
-  if (submissions.length === 0) {
-    area.innerHTML = '<div class="empty-state">No submissions yet. Share the bracket page link with your group!</div>';
-    return;
-  }
+function renderSubmissions(){
+  const area=document.getElementById('submissionsArea');
+  if(submissions.length===0){area.innerHTML='<div class="empty-state">No submissions yet.</div>';return;}
 
-  // Score each submission
-  const scored = submissions.map(s => {
-    let correct = 0, total = 0;
-    for (const mid in results) {
-      if (results[mid]) {
-        total++;
-        if (s.picks[mid] === results[mid]) correct++;
-      }
+  const scored=submissions.map(sub=>{
+    let score=0,total=0;
+    for(const mid in MATCHES){
+      const rw=getResultWinner(mid);
+      if(rw){total++;if(sub.picks[mid]===rw)score+=getPoints(mid);}
     }
-    return { ...s, correct, total };
-  }).sort((a,b) => b.correct - a.correct);
+    return{...sub,score,decided:total};
+  }).sort((a,b)=>b.score-a.score);
 
-  area.innerHTML = `
-    <p style="color:#8899aa;font-size:.8rem;margin-bottom:12px">${scored.length} submission${scored.length!==1?'s':''} — click a row to see picks</p>
-    <div style="overflow-x:auto">
-      <table class="sub-table">
-        <thead><tr><th>#</th><th>Name</th><th>Score</th><th>Submitted</th><th></th></tr></thead>
-        <tbody>
-          ${scored.map((s,i) => `
-            <tr onclick="toggleDetail('d${i}')" style="cursor:pointer">
-              <td>${i+1}</td>
-              <td><strong>${s.name}</strong></td>
-              <td><span class="score-badge">${s.correct}/${s.total}</span></td>
-              <td style="color:#556677;font-size:.75rem">${new Date(s.timestamp).toLocaleString()}</td>
-              <td><button class="del-btn" onclick="event.stopPropagation();deleteSub('${s.id}')">Delete</button></td>
-            </tr>
-            <tr class="detail-row" id="d${i}">
-              <td colspan="5" class="detail-cell">
-                <div class="picks-grid">
-                  ${Object.entries(s.picks).map(([mid,pk]) => {
-                    const res = results[mid];
-                    const cls = res ? (pk === res ? 'correct' : 'incorrect') : 'pending-pick';
-                    return `<div class="pick-item"><span style="color:#556">${mid.replace(/^h\d_/,'').replace(/_/g,' ')}:</span> <span class="${cls}">${pk||'—'}</span></div>`;
-                  }).join('')}
-                </div>
-              </td>
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
-    </div>
-  `;
+  area.innerHTML=`<p style="color:#8899aa;font-size:.75rem;margin-bottom:10px">${scored.length} submissions — click row for details</p>
+    <div style="overflow-x:auto"><table class="sub-table">
+      <thead><tr><th>#</th><th>Name</th><th>Points</th><th>Tiebreaker</th><th>Submitted</th><th></th></tr></thead>
+      <tbody>${scored.map((s,i)=>`
+        <tr onclick="toggleDetail('d${i}')" style="cursor:pointer">
+          <td>${i+1}</td><td><strong>${s.name}</strong></td>
+          <td><span class="score-badge">${s.score}</span></td>
+          <td style="color:#8899aa">${s.tiebreaker||'—'}</td>
+          <td style="color:#556;font-size:.7rem">${new Date(s.timestamp).toLocaleString()}</td>
+          <td><button class="del-btn" onclick="event.stopPropagation();deleteSub('${s.id}')">Del</button></td>
+        </tr>
+        <tr class="detail-row" id="d${i}"><td colspan="6" class="detail-cell">
+          <div class="picks-grid">${Object.entries(s.picks).map(([mid,pk])=>{
+            const rw=getResultWinner(mid);
+            const cls=rw?(pk===rw?'correct':'incorrect'):'pending-pick';
+            return `<div class="pick-item"><span style="color:#556">${mid.replace(/^h\d_/,'').replace(/_/g,' ')}:</span> <span class="${cls}">${pk||'—'}</span></div>`;
+          }).join('')}</div>
+        </td></tr>
+      `).join('')}</tbody>
+    </table></div>`;
 }
 
-function toggleDetail(id) {
-  document.getElementById(id).classList.toggle('open');
-}
-
-async function deleteSub(id) {
-  if (!confirm('Delete this submission?')) return;
-  await fetch(`/api/submissions/${id}`,{method:'DELETE'});
-  loadSubmissions();
-}
+function toggleDetail(id){document.getElementById(id).classList.toggle('open');}
+async function deleteSub(id){if(!confirm('Delete?'))return;await fetch(`/api/submissions/${id}`,{method:'DELETE'});loadSubmissions();}
 
 // ═══ HELPERS ═══
-function flash(id) {
-  const el = document.getElementById(id);
-  el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 2000);
-}
+function flash(id){const el=document.getElementById(id);el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2000);}
 
 // ═══ INIT ═══
-async function init() {
-  const [tRes, rRes, sRes] = await Promise.all([
-    fetch('/api/teams'), fetch('/api/results'), fetch('/api/submissions')
-  ]);
-  teamsData = await tRes.json();
-  results = await rRes.json();
-  submissions = await sRes.json();
-  buildAllMatches();
-  renderTeamsTab();
-  renderResultsTab();
+async function init(){
+  const[tRes,rRes,sRes]=await Promise.all([fetch('/api/teams'),fetch('/api/results'),fetch('/api/submissions')]);
+  teamsData=await tRes.json();results=await rRes.json();submissions=await sRes.json();
+  buildAllMatches();renderTeamsTab();renderResultsTab();
 }
-
 init();
 </script>
 </body>
