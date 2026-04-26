@@ -45,6 +45,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self._json_response(read_json("results.json"))
         elif path == "/api/submissions":
             self._json_response(read_json("submissions.json"))
+        elif path == "/api/settings":
+            self._json_response(read_json("settings.json"))
         else:
             super().do_GET()
 
@@ -76,6 +78,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self._json_response({"success": True})
         elif path == "/api/results":
             write_json("results.json", body)
+            self._json_response({"success": True})
+        elif path == "/api/settings":
+            write_json("settings.json", body)
             self._json_response({"success": True})
         else:
             self._json_response({"error": "Not found"}, 404)

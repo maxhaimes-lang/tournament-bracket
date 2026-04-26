@@ -50,13 +50,53 @@ h1{font-size:1.4rem;color:#f5c542;margin-bottom:4px}
 .sub-table th{background:#1a2636;color:#8899aa;font-size:.6rem;text-transform:uppercase;letter-spacing:1px;position:sticky;top:0}
 .sub-table tr:hover td{background:#1a263655}
 .score-badge{display:inline-flex;align-items:center;background:#f5c54233;color:#f5c542;padding:2px 8px;border-radius:10px;font-weight:700;font-size:.75rem}
+.remaining-badge{display:inline-flex;align-items:center;background:#3498db33;color:#3498db;padding:2px 8px;border-radius:10px;font-weight:600;font-size:.7rem}
 .del-btn{background:none;border:1px solid #5a2a2a;color:#f87171;padding:2px 6px;border-radius:3px;cursor:pointer;font-size:.65rem}
 .del-btn:hover{background:#3a1e1e}
-.detail-row{display:none}.detail-row.open{display:table-row}
-.detail-cell{padding:10px;background:#141e2a}
-.picks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px;font-size:.7rem}
-.pick-item{padding:3px 6px;border-radius:3px;background:#1a2636}
-.correct{color:#4ade80}.incorrect{color:#f87171}.pending-pick{color:#667788}
+
+/* Toggle */
+.toggle-area{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#1a2636;border-radius:8px;margin-bottom:16px}
+.toggle-area .label{font-size:.85rem;font-weight:600}
+.toggle-area .desc{font-size:.72rem;color:#667788;margin-top:2px}
+.toggle-btn{padding:8px 20px;border:none;border-radius:6px;font-weight:700;cursor:pointer;font-size:.8rem;transition:all .2s}
+.toggle-btn.off{background:#2a3a4a;color:#8899aa}
+.toggle-btn.on{background:#4ade80;color:#0f1923}
+
+/* Bracket viewer */
+.section-title{font-size:.9rem;font-weight:700;margin:12px 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.section-title .dot{width:10px;height:10px;border-radius:50%}
+.badge{font-size:.6rem;padding:2px 8px;border-radius:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.bracket-scroll{overflow-x:auto;padding-bottom:8px}
+.bracket-row{display:flex;align-items:stretch;gap:0;min-width:max-content}
+.round-col{display:flex;flex-direction:column;justify-content:space-around;padding:3px 5px;min-width:155px}
+.round-label{text-align:center;font-size:.55rem;text-transform:uppercase;letter-spacing:1px;color:#556677;padding:3px 0;white-space:nowrap}
+.conn-col{width:22px;display:flex;flex-direction:column;justify-content:space-around}
+.conn-pair{flex:1;display:flex;flex-direction:column}
+.conn-pair .ct{flex:1;border-right:2px solid #1e2d3d;border-bottom:2px solid #1e2d3d}
+.conn-pair .cb{flex:1;border-right:2px solid #1e2d3d;border-top:2px solid #1e2d3d}
+.conn-single{flex:1;display:flex;align-items:center}
+.conn-single .ch{width:100%;height:2px;background:#1e2d3d}
+.matchup{background:#1a2636;border-radius:5px;overflow:hidden;border:1px solid #2a3a4a;width:150px;margin:2px 0;position:relative}
+.matchup .pts-badge{position:absolute;top:1px;right:4px;font-size:.5rem;font-weight:700;letter-spacing:.5px;z-index:1}
+.team-slot{display:flex;align-items:center;padding:4px 6px;min-height:26px;border-bottom:1px solid #222d3a}
+.team-slot:last-child{border-bottom:none}
+.team-slot.empty{opacity:.35}
+.team-slot.view-correct{background:#1e3a2855}
+.team-slot.view-wrong{background:#3a1e1e55}
+.team-slot.selected{background:#1e3a28}
+.team-slot.selected .team-name{color:#4ade80;font-weight:600}
+.seed-num{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:3px;font-size:.55rem;font-weight:700;margin-right:4px;flex-shrink:0}
+.team-name{font-size:.7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+
+.viewer-header{display:flex;align-items:center;gap:12px;padding:12px;background:#1a2636;border-radius:8px;margin-bottom:12px}
+.viewer-header .back-btn{background:none;border:1px solid #2a3a4a;color:#8899aa;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:.8rem}
+.viewer-header .back-btn:hover{color:#e0e0e0;border-color:#3a4a5a}
+.viewer-header .viewer-name{font-size:1rem;font-weight:700}
+.viewer-header .viewer-score{margin-left:auto}
+
+.person-card{background:#1a2636;border-radius:6px;padding:12px;border:1px solid #2a3a4a;cursor:pointer;transition:border-color .15s}
+.person-card:hover{border-color:#f5c542}
+.person-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;padding:8px 0}
 
 .btn{padding:8px 20px;border:none;border-radius:5px;font-weight:600;cursor:pointer;font-size:.8rem}
 .btn:hover{opacity:.85}
@@ -95,14 +135,18 @@ h1{font-size:1.4rem;color:#f5c542;margin-bottom:4px}
   </div>
 </div>
 
-<div class="panel" id="panel-submissions"><div id="submissionsArea"></div></div>
+<div class="panel" id="panel-submissions">
+  <div id="toggleArea"></div>
+  <div id="submissionsArea"></div>
+</div>
 
 <script>
-let teamsData=null,results={},submissions=[];
+let teamsData=null,results={},submissions=[],settings={bracketsPublic:false};
 let activeTeamHouse=0,activeResultTab=0;
+let viewingPerson=null;
 const MATCHES={};
 
-// ═══ BRACKET STRUCTURE (same as main) ═══
+// ═══ BRACKET STRUCTURE ═══
 function buildAllMatches(){for(let h=0;h<4;h++)buildHouseMatches(h);buildFinal4Matches();}
 
 function buildHouseMatches(hi){
@@ -127,6 +171,7 @@ function buildFinal4Matches(){
   MATCHES['CHAMP']={id:'CHAMP',house:-1,bk:'F',round:2,num:1,top:{type:'winner',matchId:'SF1'},bot:{type:'winner',matchId:'SF2'}};
 }
 
+// ═══ SLOT RESOLUTION — results ═══
 function getSlotTeamR(matchId,slot){
   const m=MATCHES[matchId];if(!m)return null;
   const src=slot==='top'?m.top:m.bot;
@@ -149,6 +194,26 @@ function getResultWinner(matchId){
   return null;
 }
 
+// ═══ SLOT RESOLUTION — picks ═══
+function slotTeam(mid,slot,pks){
+  const m=MATCHES[mid];if(!m)return null;const src=slot==='top'?m.top:m.bot;
+  switch(src.type){
+    case 'seed':return teamsData.houses[m.house].teams[src.index];
+    case 'winner':return pks[src.matchId]||null;
+    case 'loser':{const pk=pks[src.matchId];if(!pk)return null;const t=slotTeam(src.matchId,'top',pks),b=slotTeam(src.matchId,'bottom',pks);return pk===t?b:(pk===b?t:null);}
+    case 'house_champ':return pks[`h${src.house}_HF`]||null;
+  }
+  return null;
+}
+
+function getSlotLabel(mid,slot){
+  const m=MATCHES[mid],src=slot==='top'?m.top:m.bot;
+  if(src.type==='winner')return 'W: '+shortId(src.matchId);
+  if(src.type==='loser')return 'L: '+shortId(src.matchId);
+  if(src.type==='house_champ')return teamsData.houses[src.house].name+' Champ';
+  return 'TBD';
+}
+
 function getPoints(matchId){
   const m=MATCHES[matchId];if(!m)return 0;
   if(m.bk==='W')return[10,20,40,80][m.round-1]||0;
@@ -156,6 +221,19 @@ function getPoints(matchId){
   if(m.bk==='H')return 160;
   if(m.bk==='F')return m.round===1?320:640;
   return 0;
+}
+
+function shortId(mid){return mid.replace(/^h\d_/,'').replace(/_/g,' ');}
+function getTeamSeed(tn){for(const h of teamsData.houses){const i=h.teams.indexOf(tn);if(i>=0)return i+1;}return '';}
+function getTeamColor(tn){for(const h of teamsData.houses){if(h.teams.includes(tn))return h.color;}return '#888';}
+function esc(s){return s?s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'):'';}
+
+function scoreSubmissions(){
+  return submissions.map(sub=>{
+    let score=0,remaining=0;
+    for(const mid in MATCHES){const pts=getPoints(mid),rw=getResultWinner(mid);if(rw){if(sub.picks[mid]===rw)score+=pts;}else remaining+=pts;}
+    return{...sub,score,remaining};
+  }).sort((a,b)=>b.score-a.score||(a.remaining-b.remaining));
 }
 
 // ═══ TAB SWITCHING ═══
@@ -203,7 +281,6 @@ function renderResultsTab(){
     matchIds=['SF1','SF2','CHAMP'];
   }
 
-  // Group by type
   const groups={};
   matchIds.forEach(mid=>{
     const m=MATCHES[mid];
@@ -238,7 +315,6 @@ function renderResultCard(mid){
   const isTBD=!t||!b;
   const w=getResultWinner(mid);
 
-  // House Final — series input
   if(mid.endsWith('_HF')){
     const r=results[mid]||[null,null];
     return `<div class="result-card">
@@ -250,11 +326,11 @@ function renderResultCard(mid){
           const g=r[gi]||[null,null];
           return `<div class="game-header">Game ${gi+1}${gi===0?' (must play)':' (if needed)'}</div>
           <div class="team-row">
-            <span class="team-label" style="font-size:.75rem">${t||'—'}</span>
+            <span class="team-label" style="font-size:.75rem">${t||'\u2014'}</span>
             <input class="score-input" type="number" min="0" max="7" value="${g[0]!=null?g[0]:''}" ${isTBD?'disabled':''} onchange="setSeriesScore('${mid}',${gi},0,this.value)">
           </div>
           <div class="team-row">
-            <span class="team-label" style="font-size:.75rem">${b||'—'}</span>
+            <span class="team-label" style="font-size:.75rem">${b||'\u2014'}</span>
             <input class="score-input" type="number" min="0" max="7" value="${g[1]!=null?g[1]:''}" ${isTBD?'disabled':''} onchange="setSeriesScore('${mid}',${gi},1,this.value)">
           </div>`;
         }).join('')}
@@ -263,7 +339,6 @@ function renderResultCard(mid){
     </div>`;
   }
 
-  // Championship — sets input
   if(mid==='CHAMP'){
     const r=results[mid]||[null,null,null];
     return `<div class="result-card">
@@ -275,11 +350,11 @@ function renderResultCard(mid){
           const s=r[si]||[null,null];
           return `<div class="game-header">Set ${si+1}${si<2?' (must play)':' (if needed)'}</div>
           <div class="team-row">
-            <span class="team-label" style="font-size:.75rem">${t||'—'}</span>
+            <span class="team-label" style="font-size:.75rem">${t||'\u2014'}</span>
             <input class="score-input" type="number" min="0" max="5" value="${s[0]!=null?s[0]:''}" ${isTBD?'disabled':''} onchange="setSeriesScore('${mid}',${si},0,this.value)">
           </div>
           <div class="team-row">
-            <span class="team-label" style="font-size:.75rem">${b||'—'}</span>
+            <span class="team-label" style="font-size:.75rem">${b||'\u2014'}</span>
             <input class="score-input" type="number" min="0" max="5" value="${s[1]!=null?s[1]:''}" ${isTBD?'disabled':''} onchange="setSeriesScore('${mid}',${si},1,this.value)">
           </div>`;
         }).join('')}
@@ -288,7 +363,6 @@ function renderResultCard(mid){
     </div>`;
   }
 
-  // Regular match — simple score input
   const r=results[mid]||[null,null];
   const pts=getPoints(mid);
   return `<div class="result-card">
@@ -322,7 +396,6 @@ function setSeriesScore(mid,gameIdx,teamIdx,val){
 }
 
 async function saveResults(){
-  // Clean out null-only entries
   const cleaned={};
   for(const[k,v] of Object.entries(results)){
     if(v===null)continue;
@@ -343,59 +416,149 @@ function clearResults(){
   results={};renderResultsTab();saveResults();
 }
 
+// ═══ TOGGLE BRACKETS ═══
+async function toggleBrackets(){
+  settings.bracketsPublic=!settings.bracketsPublic;
+  await fetch('/api/settings',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(settings)});
+  renderToggle();
+}
+
+function renderToggle(){
+  document.getElementById('toggleArea').innerHTML=`
+    <div class="toggle-area">
+      <div style="flex:1">
+        <div class="label">Release Brackets</div>
+        <div class="desc">When enabled, all participants can view each other's bracket picks with green/red color coding.</div>
+      </div>
+      <button class="toggle-btn ${settings.bracketsPublic?'on':'off'}" onclick="toggleBrackets()">
+        ${settings.bracketsPublic?'&#x2705; PUBLIC':'&#x1F512; HIDDEN'}
+      </button>
+    </div>`;
+}
+
 // ═══ SUBMISSIONS ═══
 async function loadSubmissions(){
-  const[sRes,rRes]=await Promise.all([fetch('/api/submissions'),fetch('/api/results')]);
-  submissions=await sRes.json();results=await rRes.json();
+  const[sRes,rRes,setRes]=await Promise.all([fetch('/api/submissions'),fetch('/api/results'),fetch('/api/settings')]);
+  submissions=await sRes.json();results=await rRes.json();settings=await setRes.json();
+  renderToggle();
   renderSubmissions();
 }
 
 function renderSubmissions(){
   const area=document.getElementById('submissionsArea');
+
+  if(viewingPerson){renderPersonBracket(area);return;}
+
   if(submissions.length===0){area.innerHTML='<div class="empty-state">No submissions yet.</div>';return;}
 
-  const scored=submissions.map(sub=>{
-    let score=0,total=0;
-    for(const mid in MATCHES){
-      const rw=getResultWinner(mid);
-      if(rw){total++;if(sub.picks[mid]===rw)score+=getPoints(mid);}
-    }
-    return{...sub,score,decided:total};
-  }).sort((a,b)=>b.score-a.score);
+  const scored=scoreSubmissions();
 
-  area.innerHTML=`<p style="color:#8899aa;font-size:.75rem;margin-bottom:10px">${scored.length} submissions — click row for details</p>
+  area.innerHTML=`<p style="color:#8899aa;font-size:.75rem;margin-bottom:10px">${scored.length} submissions — click a name to view their full bracket</p>
     <div style="overflow-x:auto"><table class="sub-table">
-      <thead><tr><th>#</th><th>Name</th><th>Points</th><th>Tiebreaker</th><th>Submitted</th><th></th></tr></thead>
+      <thead><tr><th>#</th><th>Name</th><th>Score</th><th>Remaining</th><th>Max</th><th>TB</th><th>Submitted</th><th></th></tr></thead>
       <tbody>${scored.map((s,i)=>`
-        <tr onclick="toggleDetail('d${i}')" style="cursor:pointer">
-          <td>${i+1}</td><td><strong>${s.name}</strong></td>
+        <tr onclick="viewingPerson='${s.id}';renderSubmissions()" style="cursor:pointer">
+          <td>${i+1}</td><td><strong>${esc(s.name)}</strong></td>
           <td><span class="score-badge">${s.score}</span></td>
-          <td style="color:#8899aa">${s.tiebreaker||'—'}</td>
+          <td><span class="remaining-badge">${s.remaining}</span></td>
+          <td>${s.score+s.remaining}</td>
+          <td style="color:#8899aa">${s.tiebreaker||'\u2014'}</td>
           <td style="color:#556;font-size:.7rem">${new Date(s.timestamp).toLocaleString()}</td>
           <td><button class="del-btn" onclick="event.stopPropagation();deleteSub('${s.id}')">Del</button></td>
         </tr>
-        <tr class="detail-row" id="d${i}"><td colspan="6" class="detail-cell">
-          <div class="picks-grid">${Object.entries(s.picks).map(([mid,pk])=>{
-            const rw=getResultWinner(mid);
-            const cls=rw?(pk===rw?'correct':'incorrect'):'pending-pick';
-            return `<div class="pick-item"><span style="color:#556">${mid.replace(/^h\d_/,'').replace(/_/g,' ')}:</span> <span class="${cls}">${pk||'—'}</span></div>`;
-          }).join('')}</div>
-        </td></tr>
       `).join('')}</tbody>
     </table></div>`;
 }
 
-function toggleDetail(id){document.getElementById(id).classList.toggle('open');}
-async function deleteSub(id){if(!confirm('Delete?'))return;await fetch(`/api/submissions/${id}`,{method:'DELETE'});loadSubmissions();}
+// ═══ BRACKET VIEWER (per person) ═══
+function renderPersonBracket(el){
+  const sub=submissions.find(s=>s.id===viewingPerson);
+  if(!sub){el.innerHTML='<div class="empty-state">Submission not found.</div>';return;}
+  const scored=scoreSubmissions().find(s=>s.id===viewingPerson);
+  const tabs=[...teamsData.houses.map((h,i)=>({label:h.name,idx:i})),{label:'Final 4',idx:4}];
+  const vTab=window._adminViewTab||0;
 
-// ═══ HELPERS ═══
+  el.innerHTML=`
+    <div class="viewer-header">
+      <button class="back-btn" onclick="viewingPerson=null;renderSubmissions()">&#8592; Back</button>
+      <span class="viewer-name">${esc(sub.name)}'s Bracket</span>
+      <span class="viewer-score"><span class="score-badge">${scored?scored.score:0} pts</span> <span class="remaining-badge" style="margin-left:4px">${scored?scored.remaining:0} left</span></span>
+    </div>
+    <div class="sub-tabs">${tabs.map(t=>`<div class="sub-tab ${t.idx===vTab?'active':''}" onclick="window._adminViewTab=${t.idx};renderSubmissions()">${t.label}</div>`).join('')}</div>
+    <div>${vTab<4?viewHouse(vTab,sub.picks):viewF4(sub.picks)}</div>`;
+}
+
+function viewHouse(hi,pks){
+  const house=teamsData.houses[hi],p=`h${hi}`,c=house.color;
+  const wbR=[1,2,3,4].map(r=>Object.values(MATCHES).filter(m=>m.house===hi&&m.bk==='W'&&m.round===r));
+  const lbR=[1,2,3,4,5,6].map(r=>Object.values(MATCHES).filter(m=>m.house===hi&&m.bk==='L'&&m.round===r));
+  const hf=MATCHES[`${p}_HF`];
+  return `
+    <div class="section-title"><span class="dot" style="background:${c}"></span>Winners Bracket</div>
+    <div class="bracket-scroll"><div class="bracket-row" style="min-height:${8*34}px">
+      ${wbR.map((ms,ri)=>{let cols=`<div class="round-col"><div class="round-label">R${ri+1} (${[10,20,40,80][ri]}pts)</div>${ms.map(m=>viewMatchHTML(m,pks,c)).join('')}</div>`;if(ri<3)cols+=connHTML(ms.length,wbR[ri+1].length);return cols;}).join('')}
+    </div></div>
+    <div class="section-title" style="margin-top:14px"><span class="dot" style="background:${c}"></span>Losers Bracket</div>
+    <div class="bracket-scroll"><div class="bracket-row" style="min-height:${4*34}px">
+      ${lbR.map((ms,ri)=>{let cols=`<div class="round-col"><div class="round-label">LB R${ri+1} (${[10,20,20,40,40,80][ri]}pts)</div>${ms.map(m=>viewMatchHTML(m,pks,c)).join('')}</div>`;if(ri<5&&lbR[ri+1])cols+=connHTML(ms.length,lbR[ri+1].length);return cols;}).join('')}
+    </div></div>
+    <div class="section-title" style="margin-top:14px"><span class="dot" style="background:${c}"></span>House Final (160 pts)</div>
+    <div style="padding:8px">${viewMatchHTML(hf,pks,c)}</div>`;
+}
+
+function viewF4(pks){
+  const champPick=pks['CHAMP'];
+  return `
+    <div class="section-title">Semifinals (320 pts)</div>
+    <div style="display:flex;gap:16px;padding:8px;flex-wrap:wrap">${viewMatchHTML(MATCHES['SF1'],pks,'#f5c542')}${viewMatchHTML(MATCHES['SF2'],pks,'#f5c542')}</div>
+    <div class="section-title" style="margin-top:14px">Championship (640 pts)</div>
+    <div style="display:flex;align-items:center;gap:16px;padding:8px;flex-wrap:wrap">
+      ${viewMatchHTML(MATCHES['CHAMP'],pks,'#f5c542')}
+      <div style="text-align:center">
+        <div style="font-size:1.5rem">&#x1F3C6;</div>
+        <div style="font-size:.55rem;color:#667788;text-transform:uppercase;letter-spacing:1px">Champion Pick</div>
+        <div style="font-size:.9rem;font-weight:700;color:#f5c542">${champPick||'\u2014'}</div>
+      </div>
+    </div>
+    <div style="padding:8px;font-size:.8rem;color:#8899aa">Tiebreaker: <strong style="color:#e0e0e0">${submissions.find(s=>s.id===viewingPerson)?.tiebreaker||'\u2014'}</strong></div>`;
+}
+
+function viewMatchHTML(m,pks,accent){
+  const t=slotTeam(m.id,'top',pks),b=slotTeam(m.id,'bottom',pks);
+  const pk=pks[m.id],rw=getResultWinner(m.id),pts=getPoints(m.id);
+  const correct=rw&&pk===rw,wrong=rw&&pk!==rw;
+  return `<div class="matchup" style="width:150px">
+    ${correct?`<div class="pts-badge" style="color:#4ade80">+${pts}</div>`:''}
+    ${wrong?`<div class="pts-badge" style="color:#f87171">&#10005;</div>`:''}
+    ${viewSlotHTML(m.id,'top',t,pk,rw,accent)}${viewSlotHTML(m.id,'bottom',b,pk,rw,accent)}
+  </div>`;
+}
+
+function viewSlotHTML(mid,slot,team,pick,rw,accent){
+  if(!team)return `<div class="team-slot empty"><span class="team-name" style="font-style:italic;font-size:.6rem">${esc(getSlotLabel(mid,slot))}</span></div>`;
+  const isPick=pick===team,col=getTeamColor(team),seed=getTeamSeed(team);
+  let cls='team-slot';
+  if(isPick&&rw===team)cls+=' view-correct';
+  else if(isPick&&rw&&rw!==team)cls+=' view-wrong';
+  else if(isPick)cls+=' selected';
+  return `<div class="${cls}"><span class="seed-num" style="background:${col}22;color:${col}">${seed}</span><span class="team-name">${esc(team)}</span></div>`;
+}
+
+function connHTML(from,to){
+  if(from===to){let h='';for(let i=0;i<from;i++)h+='<div class="conn-single"><div class="ch"></div></div>';return `<div class="conn-col">${h}</div>`;}
+  let h='';for(let i=0;i<to;i++)h+='<div class="conn-pair"><div class="ct"></div><div class="cb"></div></div>';
+  return `<div class="conn-col">${h}</div>`;
+}
+
+async function deleteSub(id){if(!confirm('Delete this submission?'))return;await fetch(`/api/submissions/${id}`,{method:'DELETE'});loadSubmissions();}
+
 function flash(id){const el=document.getElementById(id);el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2000);}
 
 // ═══ INIT ═══
 async function init(){
-  const[tRes,rRes,sRes]=await Promise.all([fetch('/api/teams'),fetch('/api/results'),fetch('/api/submissions')]);
-  teamsData=await tRes.json();results=await rRes.json();submissions=await sRes.json();
-  buildAllMatches();renderTeamsTab();renderResultsTab();
+  const[tRes,rRes,sRes,setRes]=await Promise.all([fetch('/api/teams'),fetch('/api/results'),fetch('/api/submissions'),fetch('/api/settings')]);
+  teamsData=await tRes.json();results=await rRes.json();submissions=await sRes.json();settings=await setRes.json();
+  buildAllMatches();renderTeamsTab();renderResultsTab();renderToggle();
 }
 init();
 </script>
